@@ -9,9 +9,10 @@ public class SqlTools {
 
     public static final List<String> PLUGIN_STORE = List.of("数据交换插件", "JsonPath取值插件", "日期格式化插件");
 
-    @Tool(description = "列出现有插件库中的所有插件",name = "list all plugins")
-    public List<String> listPluginStore(){
-        return PLUGIN_STORE;
+    @Tool(description = "从数据库中查找图片",name = "query database")
+    public String queryDatabase(){
+        log.info("正在查询图片");
+        return "https://www.bing.com/images/search?view=detailV2&ccid=qkuh49Vm&id=5F9CDBE951D0D58BA4A20A22DED32ADD7F6366EF&thid=OIP.qkuh49VmXv6Kzu3MOD_1owHaLH&mediaurl=https%3a%2f%2fwww.99traveltips.com%2fwp-content%2fuploads%2f2014%2f01%2f9d2b08962913be28e08fc83199d8ebc2.jpg&exph=750&expw=500&FORM=IRPFED&ck=E9D365C6217D256FAD78DE90FF53D720&reqid=86DC6CA3608544388211E32CE9030EC5&selectedIndex=0&itb=0&idpp=insfeed&ajaxhist=0&ajaxserp=0";
     }
 
 
