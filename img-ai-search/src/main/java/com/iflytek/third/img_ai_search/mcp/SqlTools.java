@@ -1,21 +1,33 @@
 package com.iflytek.third.img_ai_search.mcp;
+import com.iflytek.third.img_ai_search.mapper.ImageMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Slf4j
+@Component
 public class SqlTools {
+    @Autowired
+    private  ImageMapper imageMapper;
+
+    public SqlTools(ImageMapper imageMapper) {
+        this.imageMapper = imageMapper;
+    }
 
     public static final List<String> PLUGIN_STORE = List.of("数据交换插件", "JsonPath取值插件", "日期格式化插件");
 
-    @Tool(description = "根据类别查找图片",name = "query by category")
-    public String queryByCategory(@ToolParam(description = "图片类别",required = false) String category)
+    @Tool(description = "根据标签查找图片",name = "query by label")
+    public List<String> queryByCategory(@ToolParam(description = "图片的标签",required = false) String label)
     {
         log.info("正在查询图片");
-        return "https://www.bing.com/images/search?view=detailV2&ccid=qkuh49Vm&id=5F9CDBE951D0D58BA4A20A22DED32ADD7F6366EF&thid=OIP.qkuh49VmXv6Kzu3MOD_1owHaLH&mediaurl=https%3a%2f%2fwww.99traveltips.com%2fwp-content%2fuploads%2f2014%2f01%2f9d2b08962913be28e08fc83199d8ebc2.jpg&exph=750&expw=500&FORM=IRPFED&ck=E9D365C6217D256FAD78DE90FF53D720&reqid=86DC6CA3608544388211E32CE9030EC5&selectedIndex=0&itb=0&idpp=insfeed&ajaxhist=0&ajaxserp=0";
+        List<String> urls = new ArrayList<>();
+        urls =  imageMapper.selectUrlsByDescriptionKeyword(label);
+        return urls;
     }
     @Tool(description = "根据大小查找图片",name = "query by size")
     public List<String> queryBySize(@ToolParam(description = "图片大小",required = false) String size){
